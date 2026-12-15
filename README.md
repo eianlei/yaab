@@ -117,6 +117,32 @@ Importing from WordPress to Markdown can be done with many tools. For example:  
 - **Node.js** ≥ 22.23.4 (see `package.json` `engines`)
 - **pnpm** 
 
+### Install Node.js and pnpm
+
+If needed, install **Node.js 22.23.4 or newer** from the [official Node.js download page](https://nodejs.org/en/download). Choose the current LTS release and restart your terminal after installation.
+
+For easier switching between projects, using a Node version manager is recommended. On Windows, install [nvm-windows](https://github.com/coreybutler/nvm-windows); on macOS or Linux, use [nvm](https://github.com/nvm-sh/nvm). After installing the version manager, select the minimum version supported by this project:
+
+```bash
+nvm install 22.23.4
+nvm use 22.23.4
+```
+
+Then install pnpm globally using npm:
+
+```bash
+npm install --global pnpm
+```
+
+Verify that both tools are available and that the Node.js version meets the project requirement:
+
+```bash
+node --version
+pnpm --version
+```
+
+The Node.js version must be `22.23.4` or newer. If `pnpm` is not recognized after installation, close and reopen the terminal so its global npm bin directory is added to `PATH`.
+
 ### Local setup
 
 To work on your own copy, open the repository on GitHub, select **Fork**, choose your GitHub account, and create the fork. Then clone your fork locally:
