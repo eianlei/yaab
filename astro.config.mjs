@@ -2,7 +2,9 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
+import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from 'rehype-mermaid';
+import remarkMath from 'remark-math';
 
 import vue from '@astrojs/vue';
 import remarkGemoji from 'remark-gemoji';
@@ -18,13 +20,14 @@ export default defineConfig({
       excludeLangs: ['mermaid'],
     },
     processor: unified({
-      remarkPlugins: [remarkGemoji],
+      remarkPlugins: [remarkGemoji, remarkMath],
       rehypePlugins: [
         [rehypeExternalLinks, {
           target: '_blank',
           rel: ['noopener', 'noreferrer']
         }],
         [rehypeMermaid, { strategy: 'inline-svg' }],
+        rehypeKatex,
       ]
     })
   },
