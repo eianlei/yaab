@@ -15,74 +15,33 @@ Source: [cheat-sheet.md at mattcone github repo](https://github.com/mattcone/mar
 
 ## Overview
 
-This Markdown cheat sheet provides a quick overview of all the Markdown syntax elements. It can't cover every edge case, so if you need more information about any of these elements, refer to the reference guides for [basic syntax](/basic-syntax/) and [extended syntax](/extended-syntax/).
+This Markdown cheat sheet provides a quick overview of all the Markdown syntax elements. It can't cover every edge case, so if you need more information about any of these elements, refer to the reference guides for [basic syntax](/posts/md_basic_syntax/) and [extended syntax](/extended-syntax/).
 
 ## Basic Syntax
 
 These are the elements outlined in John Gruber's original design document. All Markdown applications support these elements.
 
-<table class="table table-bordered">
-  <thead class="thead-light">
-    <tr>
-      <th>Element</th>
-      <th>Markdown Syntax</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="/basic-syntax/#headings">Heading</a></td>
-      <td><code># H1<br>
-          ## H2<br>
-          ### H3</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#bold">Bold</a></td>
-      <td><code>**bold text**</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#italic">Italic</a></td>
-      <td><code>*italicized text*</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#blockquotes-1">Blockquote</a></td>
-      <td><code>> blockquote</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#ordered-lists">Ordered List</a></td>
-      <td><code>
-        1. First item<br>
-        2. Second item<br>
-        3. Third item<br>
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#unordered-lists">Unordered List</a></td>
-      <td>
-        <code>
-          - First item<br>
-          - Second item<br>
-          - Third item<br>
-        </code>
-      </td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#code">Code</a></td>
-      <td><code>`code`</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#horizontal-rules">Horizontal Rule</a></td>
-      <td><code>---</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#links">Link</a></td>
-      <td><code>[title](https://www.example.com)</code></td>
-    </tr>
-    <tr>
-      <td><a href="/basic-syntax/#images-1">Image</a></td>
-      <td><code>![alt text](image.jpg)</code></td>
-    </tr>
-  </tbody>
-</table>
+| Element | Markdown Syntax |
+| --- | --- |
+| [Heading](/basic-syntax/#headings) | `# H1`<br>`## H2`<br>`### H3` |
+| [Bold](/basic-syntax/#bold) | `**bold text**` |
+| [Italic](/basic-syntax/#italic) | `*italicized text*` |
+| [Blockquote](/basic-syntax/#blockquotes-1) | `> blockquote` |
+| [Ordered List](/basic-syntax/#ordered-lists) | `1. First item`<br>`2. Second item`<br>`3. Third item` |
+| [Unordered List](/basic-syntax/#unordered-lists) | `- First item`<br>`- Second item`<br>`- Third item` |
+| [Code](/basic-syntax/#code) | `` `code` `` |
+| [Horizontal Rule](/basic-syntax/#horizontal-rules) | `---` |
+| [Link](/basic-syntax/#links) | `[title](https://www.example.com)` |
+| [Image](/basic-syntax/#images-1) | `![alt text](image.jpg)` |
+
+## Links for YAAB content
+ | target      | markdown example | actual link |
+ | ----------- | ----------- | ---------- |
+ | YAAB post   | `[md_basic_syntax.md](/posts/md_basic_syntax/)`| [md_basic_syntax.md](/posts/md_basic_syntax/) |
+ | YAAB page   | `[welcome.md](/pages/welcome/)`| [welcome.md](/pages/welcome/) |
+ | YAAB image | `![](images/IMG_0442.JPG)` | ![](images/IMG_0442.JPG) |
+
+ 
 
 ## Extended Syntax
 

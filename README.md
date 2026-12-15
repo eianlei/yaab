@@ -172,7 +172,7 @@ git remote add upstream https://github.com/eianlei/yaab.git
 git fetch upstream
 ```
 
-To start the development server, use `astro dev --background`, then open [http://localhost:4321](http://localhost:4321). Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+To start the development server using the locally installed Astro CLI, run `pnpm exec astro dev --background`, then open [http://localhost:4321](http://localhost:4321). Manage the background server with `pnpm exec astro dev stop`, `pnpm exec astro dev status`, and `pnpm exec astro dev logs`.
 
 Production build check:
 
