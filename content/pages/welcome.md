@@ -36,10 +36,14 @@ In this Astro application the theme is hard coded into the `src/` source code fi
 Content lives in Markdown under `content/`; the build outputs a fully static site in `dist/`. 
 
 Under `content/`, there are two subdirectories:
-- `posts/`
-- `pages/`
+- `posts/`, any markdown document here will automatically be considered a blog post and will appear in the list of blog articles in the front page in descending order of publication, and can be browsed by year, category or tag. 
+- `pages/`, any markdown document here must be accessed via the top menu, or be linked from another page or post
+
+Under these subdirectories are `/images/` that can be referenced from the markdown documents. Images can be clicked to be shown in a lightbox.
+
+
 
 ## Where to host
-As Astro outputs totally static HTML, CSS and JS. It can be served on many platforms.
+As Astro outputs totally static HTML, CSS and JS, the content can be served on many different platforms.
 
 This demo site runs on a cloud VPS server, currently a [Hetzner Cloud VPS](https://www.hetzner.com/cloud/) located in Finland.
