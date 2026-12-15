@@ -57,30 +57,21 @@ You can add emphasis by making text bold or italic.
 ```markdown
 We love **bold text**.
 ```
-
-```markdown
 We love **bold text**.
-```
 
 ### Italic
 
 ```markdown
 We love _italic text_.
 ```
-
-```markdown
 We love _italic text_.
-```
 
 ### Bold and italic
 
 ```markdown
 We love **_bold and italic text_**.
 ```
-
-```markdown
 We love **_bold and italic text_**.
-```
 
 ## Blockquotes
 

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeExternalLinks from 'rehype-external-links';
+import rehypeMermaid from 'rehype-mermaid';
 
 import vue from '@astrojs/vue';
 import remarkGemoji from 'remark-gemoji';
@@ -12,13 +13,18 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [vue()],
   markdown: {
+    syntaxHighlight: {
+      type: 'shiki',
+      excludeLangs: ['mermaid'],
+    },
     processor: unified({
       remarkPlugins: [remarkGemoji],
       rehypePlugins: [
         [rehypeExternalLinks, {
           target: '_blank',
           rel: ['noopener', 'noreferrer']
-        }]
+        }],
+        [rehypeMermaid, { strategy: 'inline-svg' }],
       ]
     })
   },
