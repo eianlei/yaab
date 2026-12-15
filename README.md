@@ -3,6 +3,7 @@
 **Yet Another Astro Blogger**
 
 *Blog like WordPress. Publish like Astro.*
+![](content\posts\yaab_frontpage.png)
 
 See example at https://yaab.ianleiman.com/ and more documentation.
 
