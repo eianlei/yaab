@@ -1,7 +1,10 @@
 # YAAB (Yet Another Astro Blogger)
 
 **Yet Another Astro Blogger**
-Blog like WordPress. Publish like Astro.
+
+*Blog like WordPress. Publish like Astro.*
+
+See example at https://yaab.ianleiman.com/ and more documentation.
 
 YAAB is an open-source, self-hosted, Markdown-first blogging platform built with Astro. While there are many, many examples how to do blogs with Astro, I did not find the one I wanted, so I made this one.
 

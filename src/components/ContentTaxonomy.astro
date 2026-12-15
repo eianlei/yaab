@@ -11,7 +11,7 @@ const { categories = [], tags = [] } = Astro.props;
 
 {categories.length > 0 && (
 	<p class="content-taxonomy">
-		<strong>kategoriat:</strong>{' '}
+		<strong>categories:</strong>{' '}
 		{categories.map((category, index) => (
 			<>
 				{index > 0 && ', '}
@@ -22,7 +22,7 @@ const { categories = [], tags = [] } = Astro.props;
 )}
 {tags.length > 0 && (
 	<p class="content-taxonomy">
-		<strong>avainsanat:</strong>{' '}
+		<strong>tags:</strong>{' '}
 		{tags.map((tag, index) => (
 			<>
 				{index > 0 && ', '}
