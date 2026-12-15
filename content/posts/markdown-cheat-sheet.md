@@ -21,18 +21,18 @@ This Markdown cheat sheet provides a quick overview of all the Markdown syntax e
 
 These are the elements outlined in John Gruber's original design document. All Markdown applications support these elements.
 
-| Element | Markdown Syntax |
-| --- | --- |
-| [Heading](/basic-syntax/#headings) | `# H1`<br>`## H2`<br>`### H3` |
-| [Bold](/basic-syntax/#bold) | `**bold text**` |
-| [Italic](/basic-syntax/#italic) | `*italicized text*` |
-| [Blockquote](/basic-syntax/#blockquotes-1) | `> blockquote` |
-| [Ordered List](/basic-syntax/#ordered-lists) | `1. First item`<br>`2. Second item`<br>`3. Third item` |
-| [Unordered List](/basic-syntax/#unordered-lists) | `- First item`<br>`- Second item`<br>`- Third item` |
-| [Code](/basic-syntax/#code) | `` `code` `` |
-| [Horizontal Rule](/basic-syntax/#horizontal-rules) | `---` |
-| [Link](/basic-syntax/#links) | `[title](https://www.example.com)` |
-| [Image](/basic-syntax/#images-1) | `![alt text](image.jpg)` |
+| Element | Markdown Syntax | example |
+| --- | --- | --- |
+| [Heading](/basic-syntax/#headings) | `# H1`<br>`## H2`<br>`### H3` | <span style="font-size: 2em; font-weight: 500;">H1</span><br><span style="font-size: 1.5em; font-weight: 300;">H2</span>|
+| [Bold](/basic-syntax/#bold) | `**bold text**` | **bold** |
+| [Italic](/basic-syntax/#italic) | `*italicized text*` | *italic* |
+| [Blockquote](/basic-syntax/#blockquotes-1) | `> blockquote` | below |
+| [Ordered List](/basic-syntax/#ordered-lists) | `1. First item`<br>`2. Second item`<br>`3. Third item` | below |
+| [Unordered List](/basic-syntax/#unordered-lists) | `- First item`<br>`- Second item`<br>`- Third item` |  below |
+| [Code](/basic-syntax/#code) | `` `code` `` | `below` |
+| [Horizontal Rule](/basic-syntax/#horizontal-rules) | `---` |  below |
+| [Link](/basic-syntax/#links) | `[title](https://www.example.com)` |  below |
+| [Image](/basic-syntax/#images-1) | `![alt text](image.jpg)` |  below |
 
 ## Links for YAAB content
  | target      | markdown example | actual link |
@@ -47,90 +47,19 @@ These are the elements outlined in John Gruber's original design document. All M
 
 These elements extend the basic syntax by adding additional features. Not all Markdown applications support these elements.
 
-<table class="table table-bordered">
-  <thead class="thead-light">
-    <tr>
-      <th>Element</th>
-      <th>Markdown Syntax</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="/extended-syntax/#tables">Table</a></td>
-      <td><code>
-          | Syntax      | Description |<br>
-          | ----------- | ----------- |<br>
-          | Header      | Title       |<br>
-          | Paragraph   | Text        |
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#fenced-code-blocks">Fenced Code Block</a></td>
-      <td><code>```<br>
-      {<br>
-      &nbsp;&nbsp;"firstName": "John",<br>
-      &nbsp;&nbsp;"lastName": "Smith",<br>
-      &nbsp;&nbsp;"age": 25<br>
-      }<br>
-      ```
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#footnotes">Footnote</a></td>
-      <td><code>
-        Here's a sentence with a footnote. [^1]<br><br>
-        [^1]: This is the footnote.
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#heading-ids">Heading ID</a></td>
-      <td><code>### My Great Heading {#custom-id}</code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#definition-lists">Definition List</a></td>
-      <td><code>
-        term<br>
-        : definition
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#strikethrough">Strikethrough</a></td>
-      <td><code>~~The world is flat.~~</code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#task-lists">Task List</a></td>
-      <td><code>
-        - [x] Write the press release<br>
-        - [ ] Update the website<br>
-        - [ ] Contact the media
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#emoji">Emoji</a><br>(see also <a href="/extended-syntax/#copying-and-pasting-emoji">Copying and Pasting Emoji</a>)</td>
-      <td><code>
-        That is so funny! :joy:
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#highlight">Highlight</a></td>
-      <td><code>
-        I need to highlight these ==very important words==.
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#subscript">Subscript</a></td>
-      <td><code>
-        H~2~O
-      </code></td>
-    </tr>
-    <tr>
-      <td><a href="/extended-syntax/#superscript">Superscript</a></td>
-      <td><code>
-        X^2^
-      </code></td>
-    </tr>
-  </tbody>
-</table>
+| Element | Markdown Syntax |
+| --- | --- |
+| [Table](/extended-syntax/#tables) | `\| Syntax \| Description \|`<br>`\| ----------- \| ----------- \|`<br>`\| Header \| Title \|`<br>`\| Paragraph \| Text \|` |
+| [Fenced Code Block](/extended-syntax/#fenced-code-blocks) | <code>```</code><br>`{`<br>`  "firstName": "John",`<br>`  "lastName": "Smith",`<br>`  "age": 25`<br>`}`<br><code>```</code> |
+| [Footnote](/extended-syntax/#footnotes) | `Here's a sentence with a footnote. [^1]`<br><br>`[^1]: This is the footnote.` |
+| [Heading ID](/extended-syntax/#heading-ids) | `### My Great Heading {#custom-id}` |
+| [Definition List](/extended-syntax/#definition-lists) | `term`<br>`: definition` |
+| [Strikethrough](/extended-syntax/#strikethrough) | `~~The world is flat.~~` |
+| [Task List](/extended-syntax/#task-lists) | `- [x] Write the press release`<br>`- [ ] Update the website`<br>`- [ ] Contact the media` |
+| [Emoji](/extended-syntax/#emoji)<br>(see also [Copying and Pasting Emoji](/extended-syntax/#copying-and-pasting-emoji)) | `That is so funny! :joy:` |
+| [Highlight](/extended-syntax/#highlight) | `I need to highlight these ==very important words==.` |
+| [Subscript](/extended-syntax/#subscript) | `H~2~O` |
+| [Superscript](/extended-syntax/#superscript) | `X^2^` |
 
 ## Downloads
 
