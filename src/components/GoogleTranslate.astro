@@ -1,0 +1,34 @@
+<div id="google_translate_element" aria-label="Translate page"></div>
+
+<script is:inline>
+	const constrainGoogleTranslateMenu = () => {
+		const width = `${window.innerWidth}px`;
+		document.querySelectorAll('.goog-te-menu-frame').forEach((frame) => {
+			frame.style.setProperty('left', '0px', 'important');
+			frame.style.setProperty('right', 'auto', 'important');
+			frame.style.setProperty('width', width, 'important');
+			frame.style.setProperty('max-width', width, 'important');
+		});
+	};
+
+	window.googleTranslateElementInit = function () {
+		new window.google.translate.TranslateElement({
+			pageLanguage: 'en',
+			inlineLayout: 'Horizontal',
+			floatPosition: window.google.translate.TranslateElement.FloatPosition.TOP_LEFT,
+			includedLanguages: 'sv,no,en,es,de,fr,it,pt,zh-CN,ar,hr,da,nl,id,ja,et,el,th,hi'
+		});
+		window.setTimeout(constrainGoogleTranslateMenu, 0);
+	};
+
+	new MutationObserver(constrainGoogleTranslateMenu).observe(document.body, {
+		childList: true,
+		subtree: true,
+	});
+	window.addEventListener('resize', constrainGoogleTranslateMenu);
+</script>
+
+<script
+	is:inline
+	src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+></script>

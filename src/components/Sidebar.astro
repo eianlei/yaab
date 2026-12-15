@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../lib/site-config';
+import { groupTaxonomy } from '../lib/content-taxonomy';
+
+const posts = (await getCollection('posts')).sort(
+	(first, second) => (second.data.date?.getTime() ?? 0) - (first.data.date?.getTime() ?? 0)
+);
+
+const years = [...new Set(posts.map((post) => post.data.date?.getFullYear()).filter(Boolean))].sort(
+	(first, second) => second - first
+);
+
+const categories = groupTaxonomy(posts, (post) => post.data.categories)
+	.sort((first, second) => first.label.localeCompare(second.label, 'en'));
+
+const tags = groupTaxonomy(posts, (post) => post.data.tags)
+	.sort((first, second) => first.label.localeCompare(second.label, 'en'));
+---
+
+<section class="sidebar-section">
+	<h2>Search</h2>
+	<form class="sidebar-search" action="/search/" method="get">
+		<label class="sr-only" for="sidebar-search-input">Search posts</label>
+		<input id="sidebar-search-input" type="search" name="q" placeholder="Search posts" />
+		<button type="submit">Search</button>
+	</form>
+</section>
+
+<section class="sidebar-section">
+	<h2>Latest posts</h2>
+	<ul class="sidebar-list">
+		{posts.slice(0, siteConfig.ui.sidebarRecentCount).map((post) => (
+			<li>
+				<a href={`/posts/${post.id}/`}>{post.data.title}</a>
+				<!-- {post.data.date && <time datetime={post.data.date.toISOString()}>{post.data.date.getFullYear()}</time>} -->
+			</li>
+		))}
+	</ul>
+</section>
+
+<section class="sidebar-section">
+	<h2>Browse</h2>
+	<div class="sidebar-filter">
+		<label for="sidebar-year">Year</label>
+		<select id="sidebar-year" onchange="if (this.value) window.location.href = this.value">
+			<option value="">Select year</option>
+			{years.map((year) => <option value={`/year/${year}/`}>{year}</option>)}
+		</select>
+	</div>
+	<div class="sidebar-filter">
+		<label for="sidebar-category">Category</label>
+		<select id="sidebar-category" onchange="if (this.value) window.location.href = this.value">
+			<option value="">Select category</option>
+			{categories.map(({ slug, label }) => <option value={`/category/${slug}/`}>{label}</option>)}
+		</select>
+	</div>
+	<div class="sidebar-filter">
+		<label for="sidebar-tag">Tag</label>
+		<select id="sidebar-tag" onchange="if (this.value) window.location.href = this.value">
+			<option value="">Select tag</option>
+			{tags.map(({ slug, label }) => <option value={`/tag/${slug}/`}>{label}</option>)}
+		</select>
+	</div>
+	<a class="sidebar-action" href="/all-posts/">All posts</a>
+	<a class="sidebar-action" href="/all-pages/">All pages</a>
+	<a class="sidebar-action" href="/all-images/">All images</a>
+</section>

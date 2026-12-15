@@ -1,0 +1,141 @@
+---
+import { siteConfig } from '../lib/site-config';
+import { getContentImageUrl } from '../lib/content-images';
+import ImageLightbox from '../components/ImageLightbox.vue';
+import ScrollToTop from '../components/ScrollToTop.vue';
+import SidebarToggle from '../components/SidebarToggle.vue';
+import Sidebar from '../components/Sidebar.astro';
+import GoogleTranslate from '../components/GoogleTranslate.astro';
+import '../styles/site.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	heroImage?: string;
+	embedded?: boolean;
+}
+
+const {
+	title = siteConfig.siteName,
+	description,
+	heroImage: pageHeroImage,
+	embedded = false,
+} = Astro.props;
+const pageTitle = title === siteConfig.siteName ? title : `${title} | ${siteConfig.siteName}`;
+const heroTitle = title === siteConfig.siteName ? siteConfig.landing.title : title;
+const heroImage = JSON.stringify(
+	getContentImageUrl(pageHeroImage ?? siteConfig.landing.coverImage) ??
+		pageHeroImage ??
+		siteConfig.landing.coverImage
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1"
+			rel="stylesheet"
+		/>
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description ?? siteConfig.landing.title} />
+		<title>{pageTitle}</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<nav class="site-nav container" aria-label="Main navigation">
+				<a class="site-brand" href="/">{siteConfig.siteName}</a>
+				<details class="mobile-nav">
+					<summary aria-label="Open navigation">
+						<span class="menu-icon" aria-hidden="true">
+							<span></span>
+							<span></span>
+							<span></span>
+						</span>
+						<span class="sr-only">Open navigation</span>
+					</summary>
+					<ul>
+						{siteConfig.navigation.map((item) => (
+							<li>
+								{item.type === 'search' ? (
+									<a class:list={['nav-link', { 'nav-link--with-icon': item.icon }]} href="/search/">
+										{item.icon && <span class="material-symbols-outlined" aria-hidden="true">{item.icon}</span>}
+										<span class="nav-label">{item.label}</span>
+									</a>
+								) : (
+									<a class:list={['nav-link', { 'nav-link--with-icon': item.icon }]} href={item.href}>
+										{item.icon && <span class="material-symbols-outlined" aria-hidden="true">{item.icon}</span>}
+										<span class="nav-label">{item.label}</span>
+									</a>
+								)}
+							</li>
+						))}
+					</ul>
+				</details>
+				<ul class="desktop-nav">
+					{siteConfig.navigation.map((item) => (
+						<li>
+							{item.type === 'search' ? (
+								<a class:list={['nav-link', { 'nav-link--with-icon': item.icon }]} href="/search/">
+									{item.icon && <span class="material-symbols-outlined" aria-hidden="true">{item.icon}</span>}
+									<span class="nav-label">{item.label}</span>
+								</a>
+							) : (
+								<a class:list={['nav-link', { 'nav-link--with-icon': item.icon }]} href={item.href}>
+									{item.icon && <span class="material-symbols-outlined" aria-hidden="true">{item.icon}</span>}
+									<span class="nav-label">{item.label}</span>
+								</a>
+							)}
+						</li>
+					))}
+				</ul>
+			</nav>
+		</header>
+		{!embedded && <GoogleTranslate />}
+
+		{!embedded && (
+			<section
+				class="hero"
+				style={`--hero-height: ${siteConfig.landing.heroHeight}; --hero-image: url(${heroImage})`}
+				aria-labelledby="hero-title"
+			>
+				<div class="hero-content container">
+					<p class="hero-kicker">{siteConfig.siteName}</p>
+					<h1 id="hero-title">{heroTitle}</h1>
+				</div>
+			</section>
+		)}
+
+		<div class:list={['site-content', 'container', { 'embedded-content': embedded }]}>
+			<main class="main-column">
+				<slot />
+			</main>
+			{!embedded && (
+				<aside id="site-sidebar" class="sidebar" aria-label="Sidebar">
+					<SidebarToggle client:only="vue" />
+					<slot name="sidebar">
+						<Sidebar />
+					</slot>
+				</aside>
+			)}
+		</div>
+
+		{!embedded && (
+			<>
+				<footer class="site-footer">
+					<div class="container">
+						<p>&copy; {new Date().getFullYear()} {siteConfig.siteName}</p>
+					</div>
+				</footer>
+				<ImageLightbox client:only="vue" />
+				<ScrollToTop client:only="vue" />
+			</>
+		)}
+	</body>
+</html>

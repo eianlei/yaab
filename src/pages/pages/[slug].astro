@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentTaxonomy from '../../components/ContentTaxonomy.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const pages = await getCollection('pages');
+
+	return pages.map((page) => ({
+		params: { slug: page.id },
+		props: { page },
+	}));
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+
+<SiteLayout title={page.data.title} heroImage={page.data.coverImage}>
+	<article class="content-page">
+		<header class="content-page-header">
+			{page.data.date && (
+				<time datetime={page.data.date.toISOString()}>
+					{page.data.date.toLocaleDateString('en-GB', {
+						day: 'numeric',
+						month: 'long',
+						year: 'numeric',
+					})}
+				</time>
+			)}
+			<ContentTaxonomy
+				categories={page.data.categories ? (Array.isArray(page.data.categories) ? page.data.categories : [page.data.categories]) : []}
+				tags={page.data.tags ? (Array.isArray(page.data.tags) ? page.data.tags : [page.data.tags]) : []}
+			/>
+			<h1>{page.data.title}</h1>
+		</header>
+		<TableOfContents headings={headings} />
+		<Content />
+	</article>
+</SiteLayout>

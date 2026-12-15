@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import InfinitePostList from '../components/InfinitePostList.vue';
+import { getContentImageUrl } from '../lib/content-images';
+import { taxonomyValues } from '../lib/content-taxonomy';
+import { siteConfig } from '../lib/site-config';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+	(first, second) => (second.data.date?.getTime() ?? 0) - (first.data.date?.getTime() ?? 0)
+);
+
+const cards = posts.map((post) => ({
+	title: post.data.title,
+	href: `/posts/${post.id}/`,
+	date: post.data.date?.toISOString(),
+	imageSrc: post.data.coverImage ? getContentImageUrl(post.data.coverImage) : undefined,
+	categories: taxonomyValues(post.data.categories),
+	tags: taxonomyValues(post.data.tags),
+	excerpt: (post.body ?? '')
+		.replace(/[#*_>`()!]/g, '')
+		.replace(/\s+/g, ' ')
+		.trim()
+		.split(' ')
+		.slice(0, 30)
+		.join(' '),
+}));
+---
+
+<SiteLayout>
+	<h1>Latest posts</h1>
+	<InfinitePostList posts={cards} batchSize={siteConfig.ui.landingBatchSize} client:load />
+</SiteLayout>

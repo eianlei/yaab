@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { groupTaxonomy } from '../../lib/content-taxonomy';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts');
+	const pages = await getCollection('pages');
+	const entries = [...posts, ...pages];
+	const tags = groupTaxonomy(entries, (entry) => entry.data.tags);
+
+	return tags.map(({ slug, label, entries }) => ({
+		params: { tag: slug },
+		props: {
+			tag: label,
+			entries,
+		},
+	}));
+}
+
+const { tag, entries } = Astro.props;
+---
+
+<SiteLayout title={`Tag: ${tag}`}>
+	<h1>Tag: {tag}</h1>
+	<ul class="result-list">
+		{entries.map((entry) => (
+			<li>
+				<a href={`/${entry.collection}/${entry.id}/`}><strong>{entry.data.title}</strong></a>
+				{entry.data.date && <time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB')}</time>}
+			</li>
+		))}
+	</ul>
+</SiteLayout>

@@ -1,0 +1,33 @@
+---
+import { slugify } from '../lib/content-taxonomy';
+
+interface Props {
+	categories?: string[];
+	tags?: string[];
+}
+
+const { categories = [], tags = [] } = Astro.props;
+---
+
+{categories.length > 0 && (
+	<p class="content-taxonomy">
+		<strong>kategoriat:</strong>{' '}
+		{categories.map((category, index) => (
+			<>
+				{index > 0 && ', '}
+				<a href={`/category/${slugify(category)}/`}>{category}</a>
+			</>
+		))}
+	</p>
+)}
+{tags.length > 0 && (
+	<p class="content-taxonomy">
+		<strong>avainsanat:</strong>{' '}
+		{tags.map((tag, index) => (
+			<>
+				{index > 0 && ', '}
+				<a href={`/tag/${slugify(tag)}/`}>{tag}</a>
+			</>
+		))}
+	</p>
+)}

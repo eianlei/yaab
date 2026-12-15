@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const entries = [...(await getCollection('posts')), ...(await getCollection('pages'))];
+---
+
+<SiteLayout title="Search">
+	<h1>Search</h1>
+	<form class="page-search" action="/search/" method="get">
+		<label for="page-search-input">Search term</label>
+		<div>
+			<input id="page-search-input" type="search" name="q" placeholder="Post title or content" />
+			<button type="submit">Search</button>
+		</div>
+	</form>
+	<p id="search-summary" class="filter-summary"></p>
+	<ul class="result-list" id="search-results">
+		{entries.map((entry) => (
+			<li data-search-text={`${entry.data.title} ${entry.body}`.toLocaleLowerCase('en')}>
+				<a href={`/${entry.collection === 'posts' ? 'posts' : 'pages'}/${entry.id}/`}>
+					<strong>{entry.data.title}</strong>
+				</a>
+				{entry.data.date && <time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB')}</time>}
+			</li>
+		))}
+	</ul>
+	<nav class="pagination" id="search-pagination" aria-label="Search result pages"></nav>
+</SiteLayout>
+
+<script>
+	const pageSize = 10;
+	const query = new URLSearchParams(window.location.search).get('q')?.trim().toLocaleLowerCase('en') ?? '';
+	const requestedPage = Number(new URLSearchParams(window.location.search).get('page') ?? '1');
+	const results = [...document.querySelectorAll<HTMLLIElement>('#search-results li')];
+	const matches = results.filter((result) => !query || result.dataset.searchText?.includes(query));
+	const pageCount = Math.max(1, Math.ceil(matches.length / pageSize));
+	const page = Math.min(Math.max(Number.isFinite(requestedPage) ? requestedPage : 1, 1), pageCount);
+	const visible = matches.slice((page - 1) * pageSize, page * pageSize);
+	results.forEach((result) => {
+		result.hidden = !visible.includes(result);
+	});
+	const summary = document.querySelector('#search-summary');
+	if (summary) {
+		summary.textContent = query
+			? `${matches.length} search results for "${query}" (page ${page}/${pageCount})`
+			: `${matches.length} posts available (page ${page}/${pageCount})`;
+	}
+	const pagination = document.querySelector('#search-pagination');
+	if (pagination && pageCount > 1) {
+		for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+			const link = document.createElement('a');
+			const params = new URLSearchParams({ page: String(pageNumber) });
+			if (query) params.set('q', query);
+			link.href = `/search/?${params}`;
+			link.textContent = String(pageNumber);
+			link.setAttribute('aria-current', pageNumber === page ? 'page' : 'false');
+			pagination.append(link);
+		}
+	}
+</script>

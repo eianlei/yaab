@@ -1,0 +1,23 @@
+---
+import ContentCard from './ContentCard.astro';
+
+interface CardItem {
+	title: string;
+	href: string;
+	excerpt?: string;
+	date?: Date;
+	coverImage?: string;
+	categories?: string[];
+	tags?: string[];
+}
+
+interface Props {
+	items: CardItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="card-list">
+	{items.map((item) => <ContentCard {...item} />)}
+</div>

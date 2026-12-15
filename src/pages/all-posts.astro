@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { taxonomyValues } from '../lib/content-taxonomy';
+
+const posts = (await getCollection('posts')).sort(
+	(first, second) => (second.data.date?.getTime() ?? 0) - (first.data.date?.getTime() ?? 0)
+);
+---
+
+<SiteLayout title="All posts">
+	<h1>All posts</h1>
+	<div class="table-scroll">
+		<table class="sortable-table">
+			<thead>
+				<tr>
+					{['date', 'file name', 'title', 'categories', 'tags', 'coverImage'].map((column) => (
+						<th scope="col" data-column={column}>
+							<button type="button" aria-label={`Sort by ${column}`}>
+								{column}
+								<span class="sort-indicator" aria-hidden="true"></span>
+							</button>
+						</th>
+					))}
+				</tr>
+			</thead>
+			<tbody>
+				{posts.map((post) => {
+					const categories = taxonomyValues(post.data.categories);
+					const tags = taxonomyValues(post.data.tags);
+					const date = post.data.date?.toISOString().slice(0, 10) ?? '';
+					return (
+						<tr>
+							<td data-sort-value={date}>{date}</td>
+							<td data-sort-value={post.id}>{post.id}.md</td>
+							<td data-sort-value={post.data.title}>
+								<a href={`/posts/${post.id}/`}>{post.data.title}</a>
+							</td>
+							<td data-sort-value={categories.join(', ')}>{categories.join(', ')}</td>
+							<td data-sort-value={tags.join(', ')}>{tags.join(', ')}</td>
+							<td data-sort-value={post.data.coverImage ?? ''}>
+								{post.data.coverImage ? (
+									<a href={`/media/posts/${encodeURIComponent(post.data.coverImage)}`}>
+										{post.data.coverImage}
+									</a>
+								) : (
+									''
+								)}
+							</td>
+						</tr>
+					);
+				})}
+			</tbody>
+		</table>
+	</div>
+</SiteLayout>
+
+<script>
+	const table = document.querySelector<HTMLTableElement>('.sortable-table');
+
+	if (table) {
+		const body = table.tBodies[0];
+		const headers = [...table.querySelectorAll<HTMLTableCellElement>('th')];
+		const rows = [...body.rows];
+		let activeColumn = -1;
+		let ascending = true;
+
+		headers.forEach((header, columnIndex) => {
+			header.querySelector('button')?.addEventListener('click', () => {
+				if (activeColumn === columnIndex) {
+					ascending = !ascending;
+				} else {
+					activeColumn = columnIndex;
+					ascending = true;
+				}
+
+				rows.sort((first, second) => {
+					const firstValue = first.cells[columnIndex]?.dataset.sortValue ?? '';
+					const secondValue = second.cells[columnIndex]?.dataset.sortValue ?? '';
+					const result = firstValue.localeCompare(secondValue, 'en', {
+						numeric: true,
+						sensitivity: 'base',
+					});
+					return ascending ? result : -result;
+				});
+				rows.forEach((row) => body.append(row));
+				headers.forEach((item, index) => {
+					const indicator = item.querySelector('.sort-indicator');
+					if (indicator) {
+						indicator.textContent =
+							index === activeColumn ? (ascending ? ' ▲' : ' ▼') : '';
+					}
+					item.setAttribute('aria-sort', index === activeColumn ? (ascending ? 'ascending' : 'descending') : 'none');
+				});
+			});
+		});
+	}
+</script>

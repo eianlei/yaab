@@ -1,0 +1,29 @@
+schemaVersion: 1
+siteName: Yet Another Astro Blogger
+siteUrl: https://yaab.ianleiman.com
+legacyUrl: https://yaab.ianleiman.com
+
+landing:
+  title: YAAB is yet another Astro Blogger
+  coverImage: /images/20220213_132141.jpg
+  heroHeight: 280px
+
+navigation:
+  - label: Frontpage
+    href: /
+    icon: view_list
+  - label: Welcome
+    href: /pages/welcome/
+    icon: article
+  - label: Search
+    type: search
+    icon: search
+
+ui:
+  postsPerPage: 10
+  landingBatchSize: 5
+  cardExcerptWords: 30
+  sidebarRecentCount: 5
+
+build:
+  contentDir: content

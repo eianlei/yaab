@@ -1,0 +1,96 @@
+---
+import { getImageMetadata } from '../lib/image-metadata';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { join } from 'node:path';
+
+const [pageImages, postImages] = await Promise.all([
+	getImageMetadata(join(process.cwd(), 'content', 'pages', 'images')),
+	getImageMetadata(join(process.cwd(), 'content', 'posts', 'images')),
+]);
+---
+
+<SiteLayout title="All images">
+	<h1>All images</h1>
+	<div class="image-tabs" data-image-tabs>
+		<div class="tab-list" role="tablist" aria-label="Image collections">
+			<button id="pages-tab" type="button" role="tab" aria-selected="true" aria-controls="pages-panel">
+				Page images
+			</button>
+			<button id="posts-tab" type="button" role="tab" aria-selected="false" aria-controls="posts-panel">
+				Post images
+			</button>
+		</div>
+
+		<section id="pages-panel" role="tabpanel" aria-labelledby="pages-tab">
+			<h2>Page images</h2>
+			<div class="table-scroll">
+				<table class="image-metadata-table">
+					<thead>
+						<tr><th>Filename</th><th>EXIF capture date</th><th>Dimensions</th><th>File size (KB)</th></tr>
+					</thead>
+					<tbody>
+						{pageImages.map((image) => (
+							<tr>
+								<td>
+									<a
+										href={`/media/pages/${encodeURIComponent(image.filename)}`}
+										data-lightbox-src={`/media/pages/${encodeURIComponent(image.filename)}`}
+										data-lightbox-alt={image.filename}
+									>
+										{image.filename}
+									</a>
+								</td>
+								<td>{image.dateTaken}</td>
+								<td>{image.dimensions}</td>
+								<td>{image.fileSizeKb}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section id="posts-panel" role="tabpanel" aria-labelledby="posts-tab" hidden>
+			<h2>Post images</h2>
+			<div class="table-scroll">
+				<table class="image-metadata-table">
+					<thead>
+						<tr><th>Filename</th><th>EXIF capture date</th><th>Dimensions</th><th>File size (KB)</th></tr>
+					</thead>
+					<tbody>
+						{postImages.map((image) => (
+							<tr>
+								<td>
+									<a
+										href={`/media/posts/${encodeURIComponent(image.filename)}`}
+										data-lightbox-src={`/media/posts/${encodeURIComponent(image.filename)}`}
+										data-lightbox-alt={image.filename}
+									>
+										{image.filename}
+									</a>
+								</td>
+								<td>{image.dateTaken}</td>
+								<td>{image.dimensions}</td>
+								<td>{image.fileSizeKb}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</div>
+</SiteLayout>
+
+<script>
+	const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-image-tabs] [role="tab"]')];
+	const panels = [...document.querySelectorAll<HTMLElement>('[data-image-tabs] [role="tabpanel"]')];
+
+	tabs.forEach((tab) => {
+		tab.addEventListener('click', () => {
+			tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+			panels.forEach((panel) => {
+				panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+			});
+		});
+	});
+</script>

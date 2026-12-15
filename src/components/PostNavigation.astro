@@ -1,0 +1,30 @@
+---
+interface PostLink {
+	title: string;
+	href: string;
+}
+
+interface Props {
+	previous?: PostLink;
+	next?: PostLink;
+}
+
+const { previous, next } = Astro.props;
+---
+
+{(previous || next) && (
+	<nav class="post-navigation" aria-label="Post navigation">
+		{previous ? (
+			<a class="post-navigation-link post-navigation-previous" href={previous.href}>
+				<span>← Previous post</span>
+				<strong>{previous.title}</strong>
+			</a>
+		) : <span></span>}
+		{next ? (
+			<a class="post-navigation-link post-navigation-next" href={next.href}>
+				<span>Next post →</span>
+				<strong>{next.title}</strong>
+			</a>
+		) : <span></span>}
+	</nav>
+)}

@@ -1,0 +1,59 @@
+---
+import { getContentImageUrl } from '../lib/content-images';
+import { slugify } from '../lib/content-taxonomy';
+
+interface Props {
+	title: string;
+	href: string;
+	excerpt?: string;
+	date?: Date;
+	coverImage?: string;
+	categories?: string[];
+	tags?: string[];
+}
+
+const { title, href, excerpt, date, coverImage, categories = [], tags = [] } = Astro.props;
+const imageSrc = coverImage ? getContentImageUrl(coverImage) : undefined;
+---
+
+<article class="content-card">
+	<div class="content-card-media">
+		{imageSrc && <img src={imageSrc} alt="" loading="lazy" />}
+		{categories.length > 0 && (
+			<p class="card-taxonomy">
+				<strong>categories:</strong>{' '}
+				{categories.map((category, index) => (
+					<>
+						{index > 0 && ', '}
+						<a href={`/category/${slugify(category)}/`}>{category}</a>
+					</>
+				))}
+			</p>
+		)}
+		{tags.length > 0 && (
+			<p class="card-taxonomy">
+				<strong>tags:</strong>{' '}
+				{tags.map((tag, index) => (
+					<>
+						{index > 0 && ', '}
+						<a href={`/tag/${slugify(tag)}/`}>{tag}</a>
+					</>
+				))}
+			</p>
+		)}
+	</div>
+	<div class="content-card-body">
+		{date && (
+			<time datetime={date.toISOString()}>
+				{date.toLocaleDateString('en-GB', {
+					day: 'numeric',
+					month: 'long',
+					year: 'numeric',
+				})}
+			</time>
+		)}
+		<h2><a href={href}>{title}</a></h2>
+		{excerpt && <p>{excerpt}</p>}
+		<a class="read-more" href={href}>Read more</a>
+	</div>
+</article>

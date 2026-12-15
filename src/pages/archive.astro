@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const posts = await getCollection('posts');
+---
+
+<SiteLayout title="Archive">
+	<h1>Archive</h1>
+	<p id="archive-summary" class="filter-summary"></p>
+	<ul class="result-list" id="archive-results">
+		{posts.map((post) => {
+			const categories = post.data.categories
+				? Array.isArray(post.data.categories)
+					? post.data.categories
+					: [post.data.categories]
+				: [];
+			return (
+				<li
+					data-year={post.data.date?.getFullYear() ?? ''}
+					data-categories={categories.join('|')}
+				>
+					<a href={`/posts/${post.id}/`}><strong>{post.data.title}</strong></a>
+					{post.data.date && <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-GB')}</time>}
+				</li>
+			);
+		})}
+	</ul>
+</SiteLayout>
+
+<script>
+	const params = new URLSearchParams(window.location.search);
+	const year = params.get('year') ?? '';
+	const category = params.get('category') ?? '';
+	const results = [...document.querySelectorAll<HTMLLIElement>('#archive-results li')];
+	const visible = results.filter((result) => {
+		const matchesYear = !year || result.dataset.year === year;
+		const matchesCategory = !category || result.dataset.categories?.split('|').includes(category);
+		return matchesYear && matchesCategory;
+	});
+	results.forEach((result) => {
+		result.hidden = !visible.includes(result);
+	});
+	const summary = document.querySelector('#archive-summary');
+	if (summary) {
+		summary.textContent = `${visible.length} posts${year ? ` in ${year}` : ''}${category ? ` in category ${category}` : ''}`;
+	}
+</script>
