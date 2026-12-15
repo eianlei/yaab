@@ -12,7 +12,18 @@ description: A quick reference to the Katex math support.
 last_modified_at: 2026-10-29
 ---
 # Katex
-KaTeX math in markdown lets you write beautiful equations using a LaTeX-based syntax that renders directly alongside your text. Instead of creating equations in a separate tool and pasting screenshots into your document, you type the math inline: $E = mc^2$ becomes a properly rendered equation. For display equations that stand alone on their own line, you wrap them in double dollar signs: $$\int_0^\infty e^{-x} dx = 1$$. KaTeX (pronounced "KA-tech") is the rendering engine that makes this work, and it has become the standard for math in markdown across platforms
+KaTeX math in markdown lets you write beautiful equations using a LaTeX-based syntax that renders directly alongside your text. Instead of creating equations in a separate tool and pasting screenshots into your document, you type the math inline as `$E = mc^2$` so $E = mc^2$ becomes a properly rendered equation. For display equations that stand alone on their own line, you wrap them in double dollar signs: 
+```katex
+$$
+\int_0^\infty e^{-x} dx = 1
+$$ 
+```
+to show:
+$$
+\int_0^\infty e^{-x} dx = 1
+$$ 
+
+KaTeX (pronounced "KA-tech") is the rendering engine that makes this work, and it has become the standard for math in markdown across platforms. VScode can produce live preview while editing.
 
 More info: https://unmarkdown.com/blog/katex-math-markdown
 
