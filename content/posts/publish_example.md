@@ -8,11 +8,12 @@ tags:
   - "publish"
   - "Apache"
   - "VPS"
-coverImage: "IMG_0442.JPG"
+coverImage: "deploy2linux.png"
 ---
 # Deploy {your_project_name} to a Linux VPS using Apache and HTTPS
 
 This guide covers cloning [{your_github_user}/{your_repo}](https://github.com/{your_github_user}/{your_repo}), building an Astro static site with pnpm, and publishing it at **https://{your_blog_site}**.
+![](images/deploy2linux.png)
 
 ## 1. Assumptions and paths
 
