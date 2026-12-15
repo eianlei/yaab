@@ -119,11 +119,20 @@ Importing from WordPress to Markdown can be done with many tools. For example:  
 
 ### Local setup
 
+To work on your own copy, open the repository on GitHub, select **Fork**, choose your GitHub account, and create the fork. Then clone your fork locally:
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/<your-github-user>/yaab.git
 cd yaab
 pnpm install --frozen-lockfile
 pnpm run build
+```
+
+Optionally add the original repository as an `upstream` remote so you can pull future changes:
+
+```bash
+git remote add upstream https://github.com/eianlei/yaab.git
+git fetch upstream
 ```
 
 To start the development server, use `astro dev --background`, then open [http://localhost:4321](http://localhost:4321). Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
