@@ -20,6 +20,13 @@ Built with [Astro 7](https://astro.build/), [Vue 3](https://vuejs.org/) islands 
 
 You do not need WordPress or a CMS runtime. **Authors edit files in the git repository** (or a copy that is merged and deployed). Every content change requires a new **`pnpm run build`** before the public site updates.
 
+## Can YAAB blog be hacked?
+
+The published YAAB site is a static set of HTML, CSS, JavaScript, and image files. Unlike a traditional WordPress blog, it has no WordPress runtime, PHP application, database, login page, or server-side editor exposed to visitors, which removes many common web-application attack paths. 
+
+This greatly reduces the attack surface, but it does not make the entire system impossible to compromise: you must of course protect the GitHub repository, build environment, VPS or hosting account, DNS, deployment credentials, and third-party dependencies.
+
+
 ## Configuring the main menu
 
 Add menu entries to the `navigation` list in [site.yaml](site.yaml). Each regular page entry needs a `label` and an `href`; `icon` is optional and uses a Material Symbols icon name. The `href` should match the page route generated from the Markdown filename:
