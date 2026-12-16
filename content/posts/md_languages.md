@@ -6,7 +6,7 @@ categories:
   - "instruction"
 tags:
   - "markdown"
-  - "katex"
+  - "languages"
 coverImage: "markdown-cheat-sheet.png"
 description: A quick reference to language support.
 last_modified_at: 2026-12-03

@@ -238,8 +238,7 @@ astro.config.mjs       → Vue integration, Tailwind Vite plugin
   - Raw file serving for tables/lightbox: `src/pages/media/posts/[filename].ts` and `media/pages/[filename].ts`.
   - EXIF/size metadata for `/all-images/`: `src/lib/image-metadata.ts` (uses `exifr`).
 - **Search:** `/search/` pre-renders all entries; filtering and pagination run in a small inline client script (no external search service).
-- **External integration:** `/divelogs/` embeds the dive logbook SPA in an iframe (`embedded` layout mode hides extra chrome).
-- **Image gallery:** `/kuvat/` embeds the external diving-photo gallery.
+
 
 ### Key routes
 
@@ -251,8 +250,6 @@ astro.config.mjs       → Vue integration, Tailwind Vite plugin
 | `/search/` | Full-text search (client-side filter) |
 | `/year/[year]/`, `/category/[category]/`, `/tag/[tag]/` | Taxonomy listings |
 | `/archive/` | Post list with `?year=` / `?category=` filters |
-| `/divelogs/` | Embedded dive logs |
-| `/kuvat/` | Embedded diving photos |
 | `/all-posts/`, `/all-pages/`, `/all-images/` | Maintainer indexes |
 | `/media/posts/[filename]`, `/media/pages/[filename]` | Direct image bytes |
 
