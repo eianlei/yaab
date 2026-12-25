@@ -1,4 +1,4 @@
-import { readdir, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import exifr from 'exifr';
 import sharp from 'sharp';
@@ -20,13 +20,14 @@ export async function getImageMetadata(directory: string): Promise<ImageMetadata
 	return Promise.all(
 		filenames.map(async (filename) => {
 			const path = join(directory, filename);
-			const [fileStats, metadata, exif] = await Promise.all([
+			const [fileStats, metadata, imageData] = await Promise.all([
 				stat(path),
 				sharp(path).metadata(),
-				exifr
-					.parse(path, { pick: ['DateTimeOriginal', 'CreateDate'] })
-					.catch(() => undefined),
+				readFile(path),
 			]);
+			const exif = await exifr
+				.parse(imageData, { pick: ['DateTimeOriginal', 'CreateDate'] })
+				.catch(() => undefined);
 			const date = exif?.DateTimeOriginal ?? exif?.CreateDate;
 
 			return {
