@@ -5,6 +5,7 @@ import rehypeExternalLinks from 'rehype-external-links';
 import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from 'rehype-mermaid';
 import remarkMath from 'remark-math';
+import { fileURLToPath } from 'node:url';
 
 import vue from '@astrojs/vue';
 import remarkGemoji from 'remark-gemoji';
@@ -33,6 +34,13 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    resolve: {
+    alias: {
+      '@yaab-site/content-images': fileURLToPath(
+        new URL('./src/lib/content-images.ts', import.meta.url)
+      ),
+      },
+    },
   }
 });

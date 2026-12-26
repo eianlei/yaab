@@ -22,3 +22,4 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+packages/core/yaab-core-0.1.0.tgz

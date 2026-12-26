@@ -13,7 +13,7 @@ last_modified_at: 2026-10-29
 ---
 # Katex
 KaTeX math in markdown lets you write beautiful equations using a LaTeX-based syntax that renders directly alongside your text. Instead of creating equations in a separate tool and pasting screenshots into your document, you type the math inline as `$E = mc^2$` so $E = mc^2$ becomes a properly rendered equation. For display equations that stand alone on their own line, you wrap them in double dollar signs: 
-```katex
+```text
 $$
 \int_0^\infty e^{-x} dx = 1
 $$ 

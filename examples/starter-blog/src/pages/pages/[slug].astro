@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
-import ContentTaxonomy from '../../components/ContentTaxonomy.astro';
-import TableOfContents from '../../components/TableOfContents.astro';
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContentTaxonomy from '@yaab/core/components/ContentTaxonomy.astro';
+import TableOfContents from '@yaab/core/components/TableOfContents.astro';
+import SiteLayout from '@yaab/core/layouts/SiteLayout.astro';
 
 export async function getStaticPaths() {
 	const pages = await getCollection('pages');
