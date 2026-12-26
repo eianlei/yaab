@@ -51,13 +51,6 @@ The layout and sidebar link to routes such as `/posts/`, `/search/`,
 `/category/`, and `/tag/`. These routes are not installed by the package.
 Create them in the consuming site or use the starter's route files.
 
-### Current limitation
-
-`ContentCard.astro` currently imports a `content-images` helper from inside
-the package, but that helper is site-local and is not included in the package.
-Routes using `ContentCard` require this import to be corrected to the
-`@yaab-site/content-images` alias before they can build.
-
 ## Usage
 
 Once the site setup is in place, import individual exported modules:
