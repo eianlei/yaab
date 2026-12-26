@@ -1,0 +1,33 @@
+{
+  "name": "sukellus-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/vue": "^7.1.6",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "~7.5.1",
+    "exifr": "^7.1.3",
+    "katex": "^0.19.1",
+    "playwright": "^1.66.0",
+    "rehype-external-links": "^3.0.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-mermaid": "^3.0.0",
+    "remark-gemoji": "^8.0.0",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.44",
+    "yaml": "^2.9.1",
+    "@yaab/core": "workspace:*"
+  }
+}

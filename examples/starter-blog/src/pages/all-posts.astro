@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { taxonomyValues } from '../lib/content-taxonomy';
+import SiteLayout from '@yaab/core/layouts/SiteLayout.astro';
+import { taxonomyValues } from '@yaab/core/lib/content-taxonomy';
 
 const posts = (await getCollection('posts')).sort(
 	(first, second) => (second.data.date?.getTime() ?? 0) - (first.data.date?.getTime() ?? 0)

@@ -8,6 +8,10 @@
     "dist"
   ],
   "compilerOptions": {
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@yaab-site/content-images": ["./src/lib/content-images.ts"]
+    }
   }
 }

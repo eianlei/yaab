@@ -1,6 +1,6 @@
 ---
-import { getImageMetadata } from '../lib/image-metadata';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import { getImageMetadata } from '@yaab/core/lib/image-metadata';
+import SiteLayout from '@yaab/core/layouts/SiteLayout.astro';
 import { join } from 'node:path';
 
 const [pageImages, postImages] = await Promise.all([

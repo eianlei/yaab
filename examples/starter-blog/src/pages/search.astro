@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteLayout from '@yaab/core/layouts/SiteLayout.astro';
 
 const entries = [...(await getCollection('posts')), ...(await getCollection('pages'))];
 ---

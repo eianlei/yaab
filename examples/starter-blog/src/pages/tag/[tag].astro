@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { groupTaxonomy } from '../../lib/content-taxonomy';
+import SiteLayout from '@yaab/core/layouts/SiteLayout.astro';
+import { groupTaxonomy } from '@yaab/core/lib/content-taxonomy';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('posts');
