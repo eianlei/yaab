@@ -9,7 +9,14 @@ consuming Astro project owns its routes, content collections, images, and
 configuration. The repository's `examples/starter-blog` shows how these fit
 together.
 
-## Requirements
+## YAAB starter
+
+For a new blog, start with [yaab-starter](https://github.com/eianlei/yaab-starter)
+and follow its setup instructions. It already depends on `@yaab/core`, so
+you do not need to add the package separately. The instructions below are for
+integrating the package into your own Astro site.
+
+## Requirements for @yaab/core
 
 - Node.js 22.23.4 or newer.
 - Astro `~7.5.1`, a peer dependency.
@@ -17,22 +24,23 @@ together.
   The package ships `.astro`, `.vue`, `.ts`, and CSS source files; it is not a
   standalone Node.js library.
 
-## Installation
+## Manual installation
 
-After the package is published, install it in your Astro site:
+To integrate the published package into your Astro site:
 
 ```sh
 pnpm add @yaab/core astro@~7.5.1 @astrojs/vue vue @tailwindcss/vite tailwindcss
 ```
 
-In the YAAB pnpm workspace, the starter instead uses
+In the YAAB repository's pnpm workspace, `examples/starter-blog` instead uses
 `"@yaab/core": "workspace:*"`. Install dependencies from the workspace root
 with `pnpm install`.
 
 ## Site setup
 
-Use the repository's `examples/starter-blog` as the reference for a complete
-site, including its Astro configuration and content schemas. In particular:
+Use [yaab-starter](https://github.com/eianlei/yaab-starter) as a reference for
+a complete site, including its Astro configuration and content schemas. In
+particular:
 
 1. Enable `@astrojs/vue` and `@tailwindcss/vite` in `astro.config.mjs`.
 2. Provide `site.yaml` in the site's working directory. `siteConfig` reads it
@@ -50,13 +58,6 @@ site, including its Astro configuration and content schemas. In particular:
 The layout and sidebar link to routes such as `/posts/`, `/search/`,
 `/category/`, and `/tag/`. These routes are not installed by the package.
 Create them in the consuming site or use the starter's route files.
-
-### Current limitation
-
-`ContentCard.astro` currently imports a `content-images` helper from inside
-the package, but that helper is site-local and is not included in the package.
-Routes using `ContentCard` require this import to be corrected to the
-`@yaab-site/content-images` alias before they can build.
 
 ## Usage
 

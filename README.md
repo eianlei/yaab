@@ -3,7 +3,7 @@
 **Yet Another Astro Blogger**
 
 *Blog like WordPress. Publish like Astro.*
-![YAAB front page](content/posts/yaab_frontpage.png)
+![YAAB front page](examples/starter-blog/content/posts/yaab_frontpage.png)
 
 See example at https://yaab.ianleiman.com/ and more documentation.
 
@@ -11,7 +11,10 @@ YAAB is an open-source, self-hosted, Markdown-first blogging platform built with
 
 YAAB presentation is inspired by the WordPress [Hestia](https://themeisle.com/themes/hestia/) theme. YAAB combines the familiar content management experience of WordPress with the simplicity, portability, and performance of Astro-generated static websites. 
 
-Built with [Astro 7](https://astro.build/), [Vue 3](https://vuejs.org/) islands for interactive UI, and [Tailwind CSS 4](https://tailwindcss.com/). Content lives in Markdown under `content/`; the build outputs a fully static site in `dist/`.
+Built with [Astro 7](https://astro.build/), [Vue 3](https://vuejs.org/) islands for interactive UI, and [Tailwind CSS 4](https://tailwindcss.com/). The reusable code is published as [`@yaab/core`](https://www.npmjs.com/package/@yaab/core); the example site lives in [`examples/starter-blog`](examples/starter-blog/). A site's Markdown content is built into a fully static `dist/` directory.
+
+**Starting a blog?** Use [yaab-starter](https://github.com/eianlei/yaab-starter)
+and follow its setup instructions. It already includes `@yaab/core`.
 
 ---
 
@@ -29,7 +32,7 @@ This greatly reduces the attack surface, but it does not make the entire system 
 
 ## Configuring the main menu
 
-Add menu entries to the `navigation` list in [site.yaml](site.yaml). Each regular page entry needs a `label` and an `href`; `icon` is optional and uses a Material Symbols icon name. The `href` should match the page route generated from the Markdown filename:
+Add menu entries to the `navigation` list in your site's `site.yaml` (see the [example](examples/starter-blog/site.yaml)). Each regular page entry needs a `label` and an `href`; `icon` is optional and uses a Material Symbols icon name. The `href` should match the page route generated from the Markdown filename:
 
 ```yaml
 navigation:
@@ -68,7 +71,7 @@ Post and page **URLs** come from the Markdown filename (without `.md`), for exam
 
 ### Frontmatter (required and optional fields)
 
-Each `.md` file starts with YAML frontmatter validated by [src/content.config.ts](src/content.config.ts):
+Each `.md` file starts with YAML frontmatter validated by the site's [content configuration](examples/starter-blog/src/content.config.ts):
 
 | Field | Required | Notes |
 |--------|----------|--------|
@@ -101,11 +104,11 @@ This is a brand-new blog built with Astro to replace WordPress.
 
 - Use **standard Markdown** (headings, lists, links, images).
 - Reference images in `content/posts/images/` or `content/pages/images/` using normal Markdown image syntax; build-time helpers map `coverImage` and bundled assets for optimized display where applicable.
-- **Categories and tags** appear on the page and power taxonomy URLs; slug rules strip accents and non-alphanumeric characters (see `src/lib/content-taxonomy.ts`). Labels with the same slug share one listing, which includes entries from all matching labels.
+- **Categories and tags** appear on the page and power taxonomy URLs; slug rules strip accents and non-alphanumeric characters (see [content-taxonomy.ts](packages/core/src/lib/content-taxonomy.ts)). Labels with the same slug share one listing, which includes entries from all matching labels.
 
 ### Site-wide settings (not per article)
 
-Edit **`site.yaml`** to change site name, canonical URL, legacy URL reference, landing hero image and height, top navigation links, and UI numbers (posts per page, landing batch size, sidebar recent count). Invalid YAML fails at build time with explicit errors from `src/lib/site-config.ts`.
+Edit **`site.yaml`** to change site name, canonical URL, legacy URL reference, landing hero image and height, top navigation links, and UI numbers (posts per page, landing batch size, sidebar recent count). Invalid YAML fails at build time with explicit errors from [site-config.ts](packages/core/src/lib/site-config.ts).
 
 ### Importing from WordPress
 
@@ -123,10 +126,143 @@ Importing from WordPress to Markdown can be done with many tools. For example:  
 
 ## Installation and deployment
 
+### YAAB technology stack
+
+YAAB separates reusable blog functionality from each site's content and
+configuration:
+
+- **Astro and Node.js** build Markdown content collections and site routes
+  into static HTML and assets. Node.js is needed for development and builds,
+  but not to serve the generated site.
+- **Astro components and Vue islands** provide the layout, navigation, cards,
+  taxonomy, sidebar, and table of contents, with Vue adding interactive features
+  such as the infinite post list, sidebar toggle, and image lightbox.
+- **Tailwind CSS and Vite** provide styling and the frontend build pipeline.
+  Markdown plugins add emoji, KaTeX math, Mermaid diagrams, and external-link
+  handling. Sharp and exifr handle image processing and metadata.
+- **The site** owns its Markdown posts and pages, images, routes, `site.yaml`,
+  content schemas, and Astro configuration. The
+  [`examples/starter-blog`](examples/starter-blog/) directory shows how these
+  pieces use the core package.
+
+**pnpm** manages dependencies for the repository's workspace, which contains
+`packages/core` and the example site. The example uses `workspace:*` to link
+to the local core package during development; `pnpm-lock.yaml` records
+dependency resolutions. An independent blog instead installs `@yaab/core`
+from the npm registry and maintains its own dependency and lockfile.
+
+**npm packaging** distributes [`@yaab/core`](https://www.npmjs.com/package/@yaab/core)
+as a versioned package containing the reusable layouts, components, styles,
+and helpers. It ships Astro, Vue, and TypeScript source for an Astro/Vite
+project to process; it does not install a blog's routes or content. Maintainers
+can use `npm pack` to create a tarball for inspection and testing before
+`npm publish` releases a new version. Creating a tarball alone does not publish
+it. See the [package README](packages/core/README.md) for requirements and
+available imports.
+
+### Start a blog
+
+For most users, the recommended starting point is
+[yaab-starter](https://github.com/eianlei/yaab-starter). Create your own
+repository from it and follow its README to install dependencies, customize
+the site, and build it. The starter already includes the published
+`@yaab/core` package; you do not need to add it separately.
+
+### Advanced: use `@yaab/core` directly
+
+`@yaab/core` provides layouts, Astro and Vue components, styles, and helpers.
+It is **not a complete blog by itself**: your site owns the routes, content,
+images, `site.yaml`, and Astro configuration. You can integrate the package
+into an existing Astro site or copy the example manually. See the
+[package README](packages/core/README.md) for exports and integration details.
+
+As an alternative to yaab-starter, the following Windows PowerShell or Linux
+Bash commands create a separate blog from this repository's example.
+Run them from the root of a clone of this repository. They create a new sibling
+directory and stop if it already exists; they do not modify the example.
+
+**Windows (PowerShell):**
+
+```powershell
+$YaabRoot = (Get-Location).Path
+$Blog = Join-Path (Split-Path $YaabRoot -Parent) 'my-yaab-blog'
+if (Test-Path -LiteralPath $Blog) { throw "Choose a new blog path: $Blog already exists." }
+New-Item -ItemType Directory -Path $Blog
+foreach ($item in @('src', 'content', 'public', 'package.json', 'astro.config.mjs', 'site.yaml', 'tsconfig.json')) {
+  Copy-Item -LiteralPath (Join-Path $YaabRoot "examples\starter-blog\$item") -Destination $Blog -Recurse
+}
+Set-Location -LiteralPath $Blog
+npm pkg set 'dependencies.@yaab/core=^0.1.1'
+pnpm install
+pnpm exec playwright install --only-shell chromium
+pnpm run build
+```
+
+**Linux (Bash):**
+
+```bash
+YAAB_ROOT=$(pwd -P)
+BLOG="$(dirname "$YAAB_ROOT")/my-yaab-blog"
+if [ -e "$BLOG" ]; then
+  echo "Choose a new blog path: $BLOG already exists." >&2
+else
+  mkdir -- "$BLOG" &&
+  cp -R "$YAAB_ROOT/examples/starter-blog/src" \
+        "$YAAB_ROOT/examples/starter-blog/content" \
+        "$YAAB_ROOT/examples/starter-blog/public" \
+        "$YAAB_ROOT/examples/starter-blog/package.json" \
+        "$YAAB_ROOT/examples/starter-blog/astro.config.mjs" \
+        "$YAAB_ROOT/examples/starter-blog/site.yaml" \
+        "$YAAB_ROOT/examples/starter-blog/tsconfig.json" "$BLOG/" &&
+  (cd "$BLOG" &&
+   npm pkg set 'dependencies.@yaab/core=^0.1.1' &&
+   pnpm install &&
+   pnpm exec playwright install --only-shell chromium &&
+   pnpm run build)
+fi
+```
+
+The Linux commands build in a subshell; afterwards, use `cd "$BLOG"` to work
+in the new blog directory. Playwright may also require system libraries on
+Linux; follow its installation guidance if the build reports missing libraries.
+
+The `npm pkg set` step replaces the example's `workspace:*` dependency with
+the published npm package. Playwright's headless Chromium is needed by the
+example's Mermaid renderer. If a command fails, resolve the error before
+continuing. The resulting `pnpm-lock.yaml` records the installed package versions.
+
+**Before deploying**, review or replace all example posts, images, frontmatter,
+EXIF metadata, links, and attributions; use only content you may redistribute.
+Keep the `content/posts/images` and `content/pages/images` directories, even if
+empty (Git does not track empty directories, so add a placeholder if needed).
+Set your own site name, URLs, navigation, and hero image in `site.yaml`.
+Review `src/middleware.ts`: it redirects some development requests to the
+original author's diving site and may not be appropriate for your blog.
+Before committing your blog, add a `.gitignore` for `node_modules/`, `dist/`,
+`.astro/`, and any environment or secret files; keep the lockfile.
+
+From your blog directory, run `pnpm exec astro dev --background` and open
+`http://localhost:4321/`. Use `pnpm exec astro dev status`,
+`pnpm exec astro dev logs`, and `pnpm exec astro dev stop` to manage it.
+Run `pnpm run build` after edits and deploy your blog's `dist/` directory.
+
+To add the package to an **existing** Astro site, install compatible Astro,
+Vue, and Tailwind dependencies along with `@yaab/core`, and follow the
+[package setup instructions](packages/core/README.md). In particular, configure
+the Vue and Tailwind integrations and the `@yaab-site/content-images` alias,
+provide `site.yaml` and the content collections, and create the routes. The
+package expects an Astro/Vite consumer and does not create these files for you.
+
+To update an independent blog later, run `pnpm outdated @yaab/core` and
+`pnpm update @yaab/core` from its directory, review the changed lockfile, and
+rebuild and test. The `^0.1.1` range accepts later `0.1.x` releases, not
+`0.2.0`; installing a version outside that range requires an explicit
+dependency update and review of any breaking changes.
+
 ### Requirements
 
-- **Node.js** ≥ 22.23.4 (see `package.json` `engines`)
-- **pnpm** 
+- **Node.js** ≥ 22.23.4; `@yaab/core` has an Astro `~7.5.1` peer dependency.
+- **pnpm**; this workspace specifies pnpm 12.29.0.
 
 ### Install Node.js and pnpm
 
@@ -142,7 +278,7 @@ nvm use 22.23.4
 Then install pnpm globally using npm:
 
 ```bash
-npm install --global pnpm
+npm install --global pnpm@12.29.0
 ```
 
 Verify that both tools are available and that the Node.js version meets the project requirement:
@@ -154,15 +290,15 @@ pnpm --version
 
 The Node.js version must be `22.23.4` or newer. If `pnpm` is not recognized after installation, close and reopen the terminal so its global npm bin directory is added to `PATH`.
 
-### Local setup
+### Develop this repository
 
-To work on your own copy, open the repository on GitHub, select **Fork**, choose your GitHub account, and create the fork. Then clone your fork locally:
+To develop the core package and example together, fork and clone this
+repository, then install the workspace:
 
 ```bash
 git clone https://github.com/<your-github-user>/yaab.git
 cd yaab
 pnpm install --frozen-lockfile
-pnpm run build
 ```
 
 Optionally add the original repository as an `upstream` remote so you can pull future changes:
@@ -172,18 +308,25 @@ git remote add upstream https://github.com/eianlei/yaab.git
 git fetch upstream
 ```
 
-To start the development server using the locally installed Astro CLI, run `pnpm exec astro dev --background`, then open [http://localhost:4321](http://localhost:4321). Manage the background server with `pnpm exec astro dev stop`, `pnpm exec astro dev status`, and `pnpm exec astro dev logs`.
+Run the site commands from `examples/starter-blog`, so the package reads the
+example's `site.yaml` and content. For example, in PowerShell:
 
-Production build check:
-
-```bash
+```powershell
+Set-Location examples\starter-blog
+pnpm exec playwright install --only-shell chromium
+pnpm exec astro dev --background
+pnpm exec astro dev status
 pnpm run build
 pnpm run preview
 ```
 
-Output directory: **`dist/`** (static HTML, assets, and generated routes).
+Stop the development server with `pnpm exec astro dev stop`. The example's
+output is `examples/starter-blog/dist/`. Its `@yaab/core` dependency uses
+`workspace:*`, so this tests the local package rather than the npm release.
 
 ### Package scripts
+
+Run these commands from the example or your independent blog directory:
 
 | Command | Action |
 |---------|--------|
@@ -196,7 +339,7 @@ Output directory: **`dist/`** (static HTML, assets, and generated routes).
 
 The output is a static site: Node is needed only on the build machine, while a web server can serve **`dist/`** as plain files.
 
-On the server after pulling the desired git revision:
+On the server after pulling your independent blog's desired git revision:
 
 ```bash
 cd /var/www/sukellus/app   # example path
@@ -218,25 +361,27 @@ Other hosts (Netlify, Cloudflare Pages, etc.) are possible because the site is s
 ### Architecture overview
 
 ```text
-site.yaml              → navigation, branding, UI constants (read at build time)
-content/               → Astro content collections (posts, pages)
-src/
-  content.config.ts    → collection loaders + Zod schemas
-  pages/               → routes (index, search, taxonomy, image APIs, embeds)
-  layouts/             → SiteLayout (header, hero, sidebar, footer)
-  components/          → Astro + Vue (infinite list, lightbox, TOC, cards)
-  lib/                 → config, taxonomy, image URLs, EXIF metadata
-  styles/              → global and site CSS (Tailwind via Vite plugin)
-public/                → static assets not processed as content
-astro.config.mjs       → Vue integration, Tailwind Vite plugin
+packages/core/                  → published @yaab/core package
+  src/layouts/                  → SiteLayout
+  src/components/               → Astro and Vue components
+  src/lib/                      → config, taxonomy, and image metadata helpers
+  src/styles/                   → site CSS
+examples/starter-blog/          → example consuming the workspace package
+  site.yaml                     → site configuration
+  content/                      → posts, pages, and images
+  src/content.config.ts         → collection loaders and schemas
+  src/lib/content-images.ts     → site-local image URL resolver
+  src/pages/                    → routes
+  public/                       → static assets
+  astro.config.mjs              → Astro integrations and image resolver alias
 ```
 
 - **Rendering model:** Static generation for posts, pages, years, categories, and tags. Vue is used with `client:load` or `client:only` where client-side behavior is needed, such as infinite scrolling, the sidebar toggle, and the image lightbox.
-- **Content collections:** Defined in `src/content.config.ts` with `glob` loaders on `content/posts/**/*.md` and `content/pages/**/*.md`.
+- **Content collections:** The example defines `posts` and `pages` in its `src/content.config.ts`, using `glob` loaders on `content/posts/**/*.md` and `content/pages/**/*.md`.
 - **Images:**
-  - Cover and bundled images: `src/lib/content-images.ts` (`import.meta.glob` on `content/*/images/*`).
-  - Raw file serving for tables/lightbox: `src/pages/media/posts/[filename].ts` and `media/pages/[filename].ts`.
-  - EXIF/size metadata for `/all-images/`: `src/lib/image-metadata.ts` (uses `exifr`).
+  - Cover and bundled images: the site's `src/lib/content-images.ts` (`import.meta.glob` on `content/*/images/*`), exposed through the `@yaab-site/content-images` alias.
+  - Raw file serving for tables/lightbox: the site's `src/pages/media/posts/[filename].ts` and `media/pages/[filename].ts`.
+  - EXIF/size metadata for `/all-images/`: the core package's `src/lib/image-metadata.ts` (uses `exifr`).
 - **Search:** `/search/` pre-renders all entries; filtering and pagination run in a small inline client script (no external search service).
 
 
@@ -255,13 +400,16 @@ astro.config.mjs       → Vue integration, Tailwind Vite plugin
 
 ### Configuration files
 
-- **`astro.config.mjs`** — Vue integration, Tailwind through Vite, Gemoji Markdown support, and external-link processing.
-- **`site.yaml`** — Single source for site identity, canonical and legacy URLs, navigation, landing-page settings, UI limits, and the content directory.
-- **`tsconfig.json`** — TypeScript paths for Astro strict checking.
+- **Example `astro.config.mjs`** — Vue integration, Tailwind through Vite, Markdown plugins, and the site-image alias.
+- **Example `site.yaml`** — Site identity, canonical and legacy URLs, navigation, landing-page settings, UI limits, and the content directory.
+- **Example `tsconfig.json`** — Astro strict checking and the TypeScript site-image alias.
 
 ### Updating Astro
 
-Astro is managed with pnpm. Check available versions from [Astro site blog](https://astro.build/blog/), update the dependency and lockfile together, then run a production build. Example how to update to Astro 7.5.1:
+Astro is managed with pnpm. The core package currently declares `~7.5.1` as
+its Astro peer dependency. Review compatibility before changing the version,
+update the dependency and lockfile together, and build the site. From the
+site directory, for example:
 
 ```powershell
 pnpm outdated astro
@@ -269,7 +417,7 @@ pnpm add astro@~7.5.1
 pnpm run build
 ```
 
-The `~7.5.1` range keeps Astro on the 7.5 release line while allowing compatible patch updates. When moving to a newer minor or major release, replace the version in the `pnpm add` command, review the Astro and integration release notes, and verify the site with `pnpm run build` before deploying `dist/`.
+The `~7.5.1` range keeps Astro on the 7.5 release line while allowing compatible patch updates. Before moving to a newer minor or major release, check the installed core package's peer requirements and the Astro and integration release notes. Verify the site with `pnpm run build` before deploying `dist/`.
 
 
 ### Agent / editor notes
