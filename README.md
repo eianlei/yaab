@@ -13,6 +13,9 @@ YAAB presentation is inspired by the WordPress [Hestia](https://themeisle.com/th
 
 Built with [Astro 7](https://astro.build/), [Vue 3](https://vuejs.org/) islands for interactive UI, and [Tailwind CSS 4](https://tailwindcss.com/). The reusable code is published as [`@yaab/core`](https://www.npmjs.com/package/@yaab/core); the example site lives in [`examples/starter-blog`](examples/starter-blog/). A site's Markdown content is built into a fully static `dist/` directory.
 
+**Starting a blog?** Use [yaab-starter](https://github.com/eianlei/yaab-starter)
+and follow its setup instructions. It already includes `@yaab/core`.
+
 ---
 
  
@@ -157,15 +160,24 @@ can use `npm pack` to create a tarball for inspection and testing before
 it. See the [package README](packages/core/README.md) for requirements and
 available imports.
 
-### Build your own blog with `@yaab/core`
+### Start a blog
+
+For most users, the recommended starting point is
+[yaab-starter](https://github.com/eianlei/yaab-starter). Create your own
+repository from it and follow its README to install dependencies, customize
+the site, and build it. The starter already includes the published
+`@yaab/core` package; you do not need to add it separately.
+
+### Advanced: use `@yaab/core` directly
 
 `@yaab/core` provides layouts, Astro and Vue components, styles, and helpers.
 It is **not a complete blog by itself**: your site owns the routes, content,
-images, `site.yaml`, and Astro configuration. Use the example as a starting
-point, or integrate the package into an existing Astro site. See the
+images, `site.yaml`, and Astro configuration. You can integrate the package
+into an existing Astro site or copy the example manually. See the
 [package README](packages/core/README.md) for exports and integration details.
 
-The following `Windows PowerShell` or `Linux bash`  commands create a separate blog from the example.
+As an alternative to yaab-starter, the following Windows PowerShell or Linux
+Bash commands create a separate blog from this repository's example.
 Run them from the root of a clone of this repository. They create a new sibling
 directory and stop if it already exists; they do not modify the example.
 
